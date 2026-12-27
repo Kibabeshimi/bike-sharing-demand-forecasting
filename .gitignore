@@ -14,5 +14,6 @@ Thumbs.db
 .vscode/
 
 # Large or raw data files (optional)
-data/
-*.csv
+data/*.csv
+!reports/metrics.json
+!reports/metrics.csv

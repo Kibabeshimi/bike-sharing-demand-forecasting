@@ -1,0 +1,72 @@
+{
+  "dataset": {
+    "rows": 731,
+    "date_start": "2011-01-01",
+    "date_end": "2012-12-31",
+    "missing_values": 0,
+    "holdout_days": 90,
+    "holdout_start": "2012-10-03",
+    "cv_splits": 5,
+    "evaluation": "rolling one-day-ahead; lag features use previously observed demand"
+  },
+  "models": {
+    "naive_lag_1": {
+      "holdout": {
+        "MAE": 947.8888888888889,
+        "RMSE": 1377.0308880583132
+      }
+    },
+    "naive_lag_7": {
+      "holdout": {
+        "MAE": 1450.4555555555555,
+        "RMSE": 2045.931477618718
+      }
+    },
+    "rolling_mean_7": {
+      "holdout": {
+        "MAE": 1026.0968253968254,
+        "RMSE": 1503.087863649474
+      }
+    },
+    "ridge": {
+      "holdout": {
+        "MAE": 885.4613738959094,
+        "RMSE": 1305.914836957295
+      },
+      "cv": {
+        "MAE": 983.6788179903211,
+        "RMSE": 1208.0671443384201,
+        "folds": 5
+      }
+    },
+    "hgb": {
+      "holdout": {
+        "MAE": 1094.4665446205045,
+        "RMSE": 1494.9739876221001
+      },
+      "cv": {
+        "MAE": 994.1863823272088,
+        "RMSE": 1185.7412151155993,
+        "folds": 5
+      }
+    },
+    "ridge (+ weather)": {
+      "holdout": {
+        "MAE": 760.8792292930171,
+        "RMSE": 1100.3816385419811
+      },
+      "cv": {
+        "MAE": 1016.1760399946918,
+        "RMSE": 1213.5416594592655,
+        "folds": 5
+      }
+    },
+    "segment_ridge_sum": {
+      "holdout": {
+        "MAE": 885.4613738959087,
+        "RMSE": 1305.9148369572947
+      }
+    }
+  },
+  "weather_note": "ridge (+ weather) uses same-day weather observations and is not forecast-safe unless those weather values are available at prediction time."
+}
