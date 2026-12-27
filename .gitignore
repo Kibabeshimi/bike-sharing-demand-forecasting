@@ -1,0 +1,18 @@
+# Python & environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+uv.lock
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Large or raw data files (optional)
+data/
+*.csv
